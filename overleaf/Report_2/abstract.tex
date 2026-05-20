@@ -1,0 +1,12 @@
+\pagebreak
+%
+\chapter*{\vskip 25pt ABSTRACT}
+%
+\onehalfspace
+%
+\vspace{0.5cm}
+%
+\noindent
+With the rapid proliferation of digital communication and Internet of Things (IoT) devices, the secure transmission of visual data has become critically important. Traditional chaotic image encryption schemes often rely on static chaotic maps, which can exhibit vulnerabilities when applied to images with varying statistical properties. In this paper, we propose a novel, intelligent image encryption architecture that utilizes Machine Learning (ML) to dynamically select the optimal chaotic diffusion map based on the intrinsic features of the plaintext image. The proposed algorithm extracts statistical features---including Shannon entropy, mean, standard deviation, skewness, and kurtosis---to drive a Random Forest classifier that predicts the most effective secondary chaotic map (e.g., Lorenz, Gauss, Henon, Chebyshev, or Logistic). The encryption process itself incorporates a multi-stage confusion-diffusion network. Initial confusion is achieved via bit-level permutation and rotation governed by a Tent map. To defend against autonomous channel attacks, the algorithm computes the Hamming distances between the Red, Green, and Blue (RGB) channels, encrypting these dependencies with a Logistic map mask. Finally, the dynamically selected chaotic map performs secure feedback diffusion. Furthermore, to ensure autonomous decryption without the need for supplementary key transmission, the architecture seamlessly embeds the identifier of the chosen map directly into the cipher image's pixels using Least Significant Bit (LSB) steganography. Security analysis and experimental results demonstrate that the proposed scheme achieves a near-ideal information entropy of 7.999, high resistance to differential attacks (NPCR $>$ 99.6\%, UACI $\approx$ 33.4\%), and a sprawling key space, effectively balancing high security with computational efficiency.
+
+%

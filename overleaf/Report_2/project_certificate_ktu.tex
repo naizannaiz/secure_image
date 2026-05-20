@@ -1,0 +1,61 @@
+\newpage
+\thispagestyle{empty}
+
+% ===== DOUBLE BORDER =====
+\begin{tikzpicture}[overlay,remember picture]
+\draw[line width=2.5pt, rounded corners=10pt]
+($(current page.north west)+(2.8cm,-2.3cm)$)
+rectangle
+($(current page.south east)+(-2.1cm,2.0cm)$);
+
+\draw[line width=1pt, rounded corners=7pt]
+($(current page.north west)+(2.95cm,-2.45cm)$)
+rectangle
+($(current page.south east)+(-2.25cm,2.15cm)$);
+\end{tikzpicture}
+
+\vspace*{-0.3cm}
+
+\begin{center}
+
+% ---- College Title ----
+\includegraphics[width=0.9\textwidth]{Images/collegetitle1.png}\\[0.1cm]
+
+% ---- Department ----
+{\bfseries\textsc{Department of \deptname}}\\[0.2cm]
+
+% ---- College Logo ----
+\includegraphics[width=2.5cm]{Images/collegelogo.png}\\[0.2cm]
+
+% ---- Certificate Heading ----
+{\Large\bfseries\uline{CERTIFICATE}}\\[0.2cm]
+
+\end{center}
+
+% ---- Certificate Text ----
+\vspace{0.1cm}
+
+
+\begin{center}
+    \parbox{0.95\textwidth}{\noindent{This is to certify that the report entitled ``\textbf{\MakeUppercase{\reportname}}'' submitted by {\MakeUppercase\namea  ( \rolla )} , {\MakeUppercase\nameb  ( \rollb )} , {\MakeUppercase\namec  ( \rollc )} \& {\MakeUppercase\named  ( \rolld )}\ to the APJ Abdul Kalam Technological University in partial fulfillment of the requirements for the award of the Degree in \degreenamefull\ in \textbf{\deptname}\ is a bonafide record of the {\MakeLowercase\reptype} work carried out by them under my/our guidance and supervision. This report in any form has not been submitted to any other University or Institute for any purpose.}}
+\end{center}
+
+
+
+\vspace{0.8cm}
+
+% ---- Signatures ----
+\begin{center}
+\begin{table}[h]
+	\centering
+\begin{tabular}{p{7cm} c p{7cm}}
+    \centering \textbf{\guidename} & & \centering \textbf{\pcoordnamea} \tabularnewline
+    \centering \textbf{\guidedesig} & & \centering \textbf{\pcoorddesiga} \tabularnewline
+    \centering \textbf{Internal Supervisor} & & \centering \textbf{Project Coordinator} \tabularnewline
+    \\ \\ \\ % gap for physical signatures
+    \centering \textbf{\hodname} & & \centering \textbf{\principalname} \tabularnewline
+    \centering \textbf{\hoddesig} & & \centering \textbf{Principal} \tabularnewline
+    \centering \textbf{Head of the Department} & & \centering \textbf{Institution} \tabularnewline
+\end{tabular}
+\end{table}
+\end{center}

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ML Model files (large binaries)
+*.pkl
+*.h5
+*.pt
+*.pth
+*.onnx
+model_package/
+
+# MATLAB outputs & large images
+mat/integrated_encrypted.png
+mat/integrated_decrypted.png
+mat/HDIMAGES.png
+mat/*.txt
+
+# Logs
+*.log
+error.txt
+training_output.txt
+training_metrics.txt
+score_analysis.txt
+range_output.txt
+
+# Dataset (large CSV)
+dataset.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads folder (runtime)
+uploads/

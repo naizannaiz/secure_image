@@ -1,0 +1,63 @@
+\newpage
+\thispagestyle{empty}
+\pagenumbering{gobble}
+
+% ===== DOUBLE BORDER =====
+\begin{tikzpicture}[remember picture,overlay]
+
+\draw[line width=2.5pt, rounded corners=10pt]
+($(current page.north west)+(2.8cm,-2.3cm)$)
+rectangle
+($(current page.south east)+(-2.1cm,2.0cm)$);
+
+\draw[line width=1pt, rounded corners=7pt]
+($(current page.north west)+(2.95cm,-2.45cm)$)
+rectangle
+($(current page.south east)+(-2.25cm,2.15cm)$);
+
+\end{tikzpicture}
+
+\vspace*{-1.2cm}
+
+\begin{center}
+
+{\Large\bfseries\textsc{\reportname}}\\[0.25cm]
+
+{\large\bfseries A \reptype\ Report}\\[0.25cm]
+
+Submitted by\\[0.15cm]
+
+\textbf{
+\MakeUppercase{\namea} \quad (\rolla)\\[0.1cm]
+\MakeUppercase{\nameb} \quad (\rollb)\\[0.1cm]
+\MakeUppercase{\namec} \quad (\rollc)\\[0.1cm]
+\MakeUppercase{\named} \quad (\rolld)
+}
+
+\vspace{0.2cm}
+
+to\\[0.1cm]
+
+\textbf{APJ Abdul Kalam Technological University}\\[0.15cm]
+
+\textit{in partial fulfillment of the requirements for the award of the Degree of}\\[0.15cm]
+
+\textbf{\degreenamefull\ (\degreename)}\\[0.1cm]
+
+in\\[0.1cm]
+
+\textbf{\textsc{\deptname}}\\[0.2cm]
+
+Under the guidance of\\[0.1cm]
+
+\textbf{\textsc{\guidename}}\\[0.25cm]
+
+\includegraphics[width=3cm]{Images/collegelogo.png}\\[0.25cm]
+
+\textbf{\fontsize{14}{16}\selectfont\textsc{Department of \deptname}}\\[0.55cm]
+
+\includegraphics[width=0.93\textwidth]{Images/collegetitle.png}\\[0.15cm]
+
+\textbf{\monthyeardate}
+
+\end{center}

@@ -1,0 +1,474 @@
+Dynamic Machine Learning-Driven Chaotic Image
+Encryption Using Inter-Channel Dependency and
+Multi-Stage Diffusion
+1st Avanthika Ramesh 2 nd Mohamed Naizan PS 3 rd Jeevan Jaitas
+Artificial intelligence and data science Artificial intelligence and data science Artificial intelligence and data science
+Jyothi engineering college Jyothi engineering college Jyothi engineering college
+Thrissur, Kerala, India Thrissur, Kerala, India Thrissur, Kerala, India
+avanthikaramesh3002@gmail.com naizan9846@gmail.com jeevanjaitas@gmail.com
+4th Sneya KM 5 th Jithin KC
+Artificial intelligence and data science Artificial intelligence and data science
+Jyothi engineering college Jyothi engineering college
+Thrissur, Kerala, India Thrissur, Kerala, India
+sneyamanoj@gmail.com jithinkc@jecc.ac.in
+Abstract—With the rapid proliferation of digital communica-
+tion and Internet of Things (IoT) devices, the secure transmission
+of visual data has become critically important. Hence, Traditional
+chaotic image encryption schemes often rely on static chaotic
+maps, which can exhibit vulnerabilities when applied to images
+with varying statistical properties. In this paper, we propose
+a novel, intelligent image encryption architecture that utilizes
+Machine Learning (ML) to dynamically select the optimal chaotic
+diffusion map based on the intrinsic features of the plain-
+text image. Hence, The proposed algorithm extracts statistical
+feature—include Shannon entropy, mean, standard deviation,
+skewness, and kurtosis—to drive a Random Forest classifier
+that predicts the most effective secondary chaotic map (e.g.,
+Lorenz, Gauss, Henon, Chebyshev, or Logistic). Therefore, The
+encryption process itself incorporate a multi-stage confusedness-
+diffusion network. Initial confusion is achieved via bit-level
+permutation and rotation governed by a Tent map. To defend
+against autonomous channel attacks, the algorithm computes
+the Hamming distances between the Red, Green, and Blue
+(RGB) channels, encrypt these dependencies with a Logistic
+map mask. Additionally, Finally, the dynamically selected chaotic
+map performs secure feedback diffusion.Furthermore, to ensure
+autonomous decryption without the need for supplementary key
+transmission, the architecture seamlessly embeds the identifier
+of the chosen map directly into the cipher image’s pixels using
+Least Significant Bit (LSB) steganography Consequently, Security
+analysis and experimental results demonstrate that the proposed
+scheme achieves a near-ideal information entropy of 7.999, high
+resistance to differential attacks (NPCR ¿ 99.6 percent, UACI
+33.4 percent), and a sprawling key space, effectively balancing
+high security with computational efficiency..
+Index Terms—Image Encryption, Chaotic Maps, Machine
+Learning, Random Forest, Confusion-Diffusion, Inter-Channel
+Dependency, Hamming Distance, LSB Steganography, Cryptog-
+raphy.
+I. INTRODUCTION
+The extensive exchange of multimedia over public net-
+works has necessitated the development of robust security
+mechanisms to protect sensitive visual data in fields ranging
+from military intelligence to medical imaging and smart city
+surveillance. Unlike textual data, digital images possess high
+redundancy, strong pixel correlation, and large data capacities,
+rendering traditional encryption algorithms such as Advanced
+Encryption Standard (AES) or Data Encryption Standard
+(DES) suboptimal for real-time image transmission.
+In recent years, chaos-based cryptography has emerged as
+the premier solution for image encryption. Chaotic systems
+exhibit properties that are inherently suited for cryptogra-
+phy, including ergodicity, pseudo-randomness, and an extreme
+sensitivity to initial conditions and control parameters. A
+typical chaotic image encryption scheme follows the classic
+confusion-diffusion architecture proposed by Shannon. Con-
+fusion scrambles the pixel positions to destroy adjacent pixel
+correlations, while diffusion alters the pixel values sequentially
+so that a minimal change in one pixel cascades throughout the
+entire cipher image.
+Despite the ubiquitous adoption of chaotic encryption, ex-
+isting frameworks universally apply a pre-determined, static
+chaotic map (e.g., standard Logistic map or purely high-
+dimensional hyper-chaotic systems) independently of the plain
+image. While highly chaotic, static maps present a critical
+weakness: their phase space trajectories might align poorly
+with the specific value distributions of certain images, leaving
+theoretical vulnerabilities to chosen-plaintext or differential
+attacks.
+To address this limitation, this paper introduces an intel-
+ligent, dynamic encryption paradigm. By integrating an ML
+model into the encryption pipeline, our system evaluates the
+statistical fingerprint of the plaintext image and autonomously
+selects the chaotic map that will yield the highest security met-
+rics. Furthermore, the proposed architecture intricately binds
+the RGB color channels using dynamic Hamming distance
+calculations, neutralizing independent color channel attacks.
+Finally, our design eliminates the traditional parameter-sharing
+bottleneck by hiding the dynamically selected map’s identity
+within the cipher image itself via LSB steganography, ensuring
+an entirely self-contained encryption payload
+II. LITERATURESURVEY
+The development of chaotic image encryption has seen rapid
+innovation, primarily focusing on increasing the complexity
+of the chaotic system and intertwining the confusion-diffusion
+phases to resist modern cryptanalysis.
+Several recent works have proposed combining multiple
+chaotic maps to expand the key space and improve ran-
+domness. For instance, [1] proposed an encryption algorithm
+based on a confusion-diffusion architecture using 2D-Henon
+and Tent maps combined with Frobenius endomorphisms to
+enhance the algebraic complexity of the scrambling arrays.
+Similarly, [3] combined a one-dimensional Logistic map with
+a Two-Dimensional Lorenz system. The combination allows
+the fast execution of the 1D map and the complex phase space
+of the 2D system to create a robust protocol.
+To improve the confusion phase, [2] introduced a chaotic
+image encryption algorithm utilizing bit-combination scram-
+bling in the decimal system alongside dynamic diffusion, sig-
+nificantly enhancing the permutation efficacy over traditional
+binary bit-level scrambling. Furthermore, researchers have
+investigated the homogenization of coupled maps. [4] explored
+the Homogenized Chebyshev-Arnold Map, actively targeting
+color image encryption by producing perfectly uniform chaotic
+sequences that directly mitigate histogram-based statistical
+attacks.
+As computing environments shift towards edge networks
+and smart infrastructure, efficiency has become as crucial as
+security. [5] presented an IoT-Based Multi-Dimensional Chaos
+Mapping System designed for the secure and fast transmission
+of visual data in Smart Cities, validating the necessity for
+lightweight yet structurally sound chaotic iterations. At the
+cryptographic core, Permutation-Substitution Networks (SPN)
+have been augmented by chaos. [6] detailed a novel chaotic
+permutation–substitution scheme based on the Logistic map
+and random substitution, tightly integrating the Shannon prop-
+erties. Lastly, to thwart advanced phase-space reconstruction
+attacks, [7] developed a fast algorithm relying on an improved
+6-D Hyper-Chaotic system, proving that hyper-chaos effec-
+tively suppresses dynamical degradation bounds.
+Gap Analysis: While the aforementioned literature provides
+excellent advancements in chaotic dynamics, they rely exclu-
+sively on static encryption pathways. None of these existing
+methods adapt the chaotic generator dynamically based on the
+statistical topography of the input image. Our proposed algo-
+rithm bridges this gap by introducing an ML-driven adaptive
+diffusion stage.
+III. ARCHITECTURE ANDMETHODOLOGY
+The proposed encryption framework operates through a
+hybrid Python-MATLAB architecture, synergizing the feature-
+extraction and predictive capabilities of Python’s machine
+learning libraries with the high-performance matrix operations
+of MATLAB.
+Fig. 1. architecture
+A. Machine Learning Based Map Selection
+The encryption process begins with analyzing the plaintext
+grayscale or RGB image. The system computes five primary
+statistical features:
+1)Shannon Entropy:Measures the randomness of the
+pixel distribution.
+2)Mean:The average pixel intensity.
+3)Standard Deviation:The spread of the pixel values.
+4)Skewness:The asymmetry of the pixel distribution.
+5)Kurtosis:The ”tailedness” of the histogram.
+These features are passed into a pre-trainedRandom Forest
+Classifier(tuned via 5-fold cross-validation and SMOTE for
+dataset balancing). The classifier outputs the name of the
+optimal continuous chaotic map to be used for secondary
+diffusion. The candidate maps include theLorenzsystem,
+Gauss map,Henon map,Chebyshev map, and theLogistic
+map.
+B. Initial Confusion: Tent Map
+A pseudo-random sequence is generated using the 1D Tent
+map, governed by the recurrence relation: x(n+1) = * x(n) for
+x(n) ¡ 0.5 , and * (1 - x(n)) otherwise. This sequence generates
+deterministic permutation arrays and rotation keys. The RGB
+channels undergo rigorous bit-level permutation and localized
+bitwise rotation, effectively destroying spatial correlations.
+C. Chaotic Map Generation and Diffusion Phase
+In the proposed dynamic encryption architecture, the dif-
+fusion phase is strengthened through a multi-tiered approach
+utilizing both foundational and dynamically selected chaotic
+maps. The selection of the chaotic maps relies on the inherent
+statistical features (entropy, variance, kurtosis) of the input
+image.
+Firstly, theTent MapandLogistic Mapserve as the
+foundational structural maps for the confusion and initial
+diffusion stages. The Tent map, defined asx n+1 =µx n for
+x <0.5andx n+1 =µ(1−x n)forx≥0.5, generates
+highly uniform pseudo-random sequences due to its invariant
+density, providing robust bit permutation. Subsequently, a
+highly sensitive Logistic map (x n+1 =rx n(1−x n)) is
+applied to decorrelate the inter-channel Hamming distance
+matrices, ensuring that adjacent color channels maintain strict
+independence.
+For the secondary, dynamically driven diffusion stage, the
+proposed Machine Learning (ML) classifier selects from a
+repository of distinct chaotic maps—each mathematically tai-
+lored to target specific structural vulnerabilities in the plaintext
+image:
+1)Lorenz System: A 3D continuous-time hyperchaotic
+differential system (˙x=σ(y−x),˙y=x(ρ−z)−y,
+˙z=xy−βz). It provides maximum phase-space
+complexity, making it computationally infeasible for
+attackers to reconstruct. It is prioritized for structurally
+complex images.
+2)Arnold’s Cat Map:A 2D spatial coordinate transfor-
+mation map (xnew = (x+y) (modN)). It stretches and
+folds image topologies without altering pixel intensities,
+proving exceptionally advantageous for images with
+highly uniform or flat backgrounds.
+3)Chebyshev Map:Defined asx n+1 =
+cos(3 arccos(xn)), this map strictly bounds its values
+within[−1,1]and avoids non-chaotic windows, making
+it highly effective for establishing uniform diffusion.
+4)Henon Map:A 2D discrete dynamical system (x n+1 =
+1−ax 2
+n +y n). It offers higher complexity than stan-
+dard 1D maps while avoiding the heavy floating-point
+computational overhead associated with 3D differential
+equations.
+5)Gauss Map:An inverted modular equation (x n+1 =
+1/xn (mod 1)) that triggers non-linear, unpredictable
+jumps within the generated key sequence.
+The permuted channels are subjected to a primary diffusion
+stage utilizing a secondary sub-sequence derived from the Tent
+map. A simple bitwise XOR operation ensures that the output
+from the confusion stage is immediately masked, flattening the
+histogram.
+D. P Inter-Channel Dependency via Hamming Distance
+To protect against independent channel attacks (where an
+attacker analyzes the R, G, and B matrices separately), the
+algorithm introduces profound inter-channel dependency:
+1) The Hamming distances (XOR differences) between the
+channels are calculated: HD RG=RG, HD GB=
+GB, HD BR=BR.
+1) A classical Logistic Map generates a distinct key mask.
+2) The Hamming distance matrices (HD1, HD2, HD3) are
+heavily modified by XORing them with the Logistic
+mask.
+E. Secondary Dynamic Diffusion
+The core innovation takes place here. Nevertheless, Based
+on the ML prediction from Step 3.1, the designated chaotic
+map generates a highly complex dynamic key stream, ‘K‘.
+Nevertheless, If the Lorenz system is selected, a 3D differential
+equation set generates ‘K‘; if Chebyshev, a trigonometric
+degree-3 polynomial is used. The sequence ‘K‘ acts as the
+driving stream for a robust feedback diffusion network: ‘C(i)
+= P(i) K(i) C(i-1)‘ This ensure the avalanche effect: a single-
+bit change in the plain image completely alters the full cipher
+image.
+F . Final Masking Integration
+The dynamically diffused channels are finally XOR-masked
+with the previously computed, modified Hamming matrices
+(‘HD1‘, ‘HD2‘, ‘HD3‘). Nonetheless, This intertwine the
+adaptive diffusion logic with the absolute inter-channel de-
+pendencies, producing the final secure cipher image.
+G. Seamless Map Identification via LSB Steganography
+A critical challenge in dynamic encryption systems is se-
+curely transmitting the chosen cryptographic parameters—in
+this case, the identity of the ML-selected chaotic map—to the
+receiver. To achieve seamless decryption without requiring a
+dedicated or vulnerable side channel, the proposed architecture
+employs Least Significant Bit (LSB) steganography to embed
+the map’s identifier directly into the cipher image.
+Once the final masking integration is complete, the string
+representing the predicted map’s name (producing strings such
+as ”Logistic”, ”Lorenz”, or ”Gauss”) is converted into a binary
+ASCII sequence, with a null byte terminator (00000000) ap-
+pended to explicitly signal the end of the data payload. These
+bits are sequentially embedded into the least significant bits of
+the cipher image’s pixels across its color channels. Given that
+a map name requires only a fractional amount of data (e.g., 7
+bytes for ”Lorenz” plus 1 byte for the terminator, totaling 64
+bits), the embedding capacity required is statistically negligible
+compared to the total number of pixels in a standard image.
+This localized modification of the LSBs introduces an
+imperceptible distortion that is virtually undetectable to human
+vision and strictly maintains the uniform statistical histogram
+achieved during the diffusion phase. During the decryption
+phase, the receiving system sequentially extracts the LSBs
+from the cipher image until the null terminator is encountered,
+meticulously recovering the exact string of the map name.
+This guarantees the autonomous initiation of the corresponding
+chaotic reverse-diffusion process without external parameter
+sharing.
+IV. RESULTS ANDDISCUSSION
+Encompassing simulation were conduct to assess the se-
+curity robustness and performance of the proposed dynamic
+encryption system.
+A. Machine Learning Model Performance Map Selection
+The dynamic map selection is governed by a Random Forest
+Classifier tuned via GridSearchCV and balanced utilizing the
+SMOTE technique. Model evaluation on the testing dataset
+indicates high predictive accuracy and robustness, achieving an
+overall accuracy of 91 percent a Cross-Validation F1-Weighted
+score of 0.9779.
+The classification report highlights the model’s proficiency
+in recognizing image entropy permutations and appropriately
+assigning the most suitable diffusion map. Evaluating the
+confusion matrix of the test set reveals the following map-
+specific selection metrics:
+Arnold’s Cat Map: Achieved perfect precision and recall
+(100 percent). The model accurately segregates images that
+exhibit highly skewed flat regions, ensuring that spatial co-
+ordinate permutation is utilized rather than value-based XOR
+diffusion. Lorenz Map: Acting as the primary diffusion map
+for images with high localized variance, it was selected in
+the majority of test cases (114 occurrences) and maintained
+a 95Logistic Map: Provided an 80 percent precision and
+a 100 percent recall rate. The model consistently captured
+1D diffusion requirements without registering false negatives.
+Chebyshev and Henon Maps: Maintained F1-Scores of 0.81
+and 0.78, respectively. The classifier demonstrated significant
+success in leveraging these models as complex 2D spatial
+and dense-distribution alternatives when 3D Lorenz processing
+was deemed computationally unnecessary. Overall, the ML
+classifier successfully bridges structural cryptography with
+modern feature extraction, dynamically avoiding mathemati-
+cally disadvantageous maps for given images and significantly
+raising the theoretical brute-force resistance of the proposed
+cipher.
+B. Statistical Analysis
+Histogram Analysis: The histograms of the generated
+cipher images are perfectly uniform and flat, regardless of
+the plaintext image is original pixel distribution. Nonetheless,
+This statistical flatness ensures that attackers cannot extract
+meaningful data through frequency analysis.
+Histogram Analysis
+C.Information Entropy:
+Shannon entropy measures the unpredictability of the ci-
+pher. The theoretical maximum for an 8-bit image is 8. The
+proposed scheme consistently achieves an entropy score of ‘¿
+7.9992‘, indicating state-of-the-art randomness.
+D.Differential Attack Resistance
+Differential attacks attempt to uncover keys by analyzing the
+relationship between minor plaintext changes and the resulting
+ciphertext.
+Number of Pixels Change Rate (NPCR): Evaluates the
+percentage of different pixels between two cipher images
+whose plain images differ by only one pixel. Our scheme
+achieves an NPCR of ‘ 99.61 %‘, closely aligning with the
+theoretical ideal of 99.6094 %.
+Unified Average Changing Intensity (UACI): Measures the
+average intensity difference. The system records a UACI of
+‘ 33.46%,effectively nullify differential cryptanalysis.
+E.Key Space and Sensitivity
+The key space comprises the initial conditions and control
+parameters of the Tent map, Logistic map, and the dynamically
+selected ML map (e.g., initial states x0, y0, z0 for Lorenz).
+By utilizing double-precision floating-point arithmetic
+(IEEE 754 standard), the total key space comfortably exceeds
+2128, whichisexponentiallylargerthanwhatisrequiredtodef initivelyblockbrute−
+f orceattacks.F urthermore, alteringanyinitialkeyparameterby10 −14resultsinacompletelydif f erentdecryptionsequence, renderingthecipherimageasunreadablenoise, therebyprovingextremekeysensitivity.
+F .Computational Efficiency
+Despite the multi-stage architecture, the ML classification
+is computationally negligible ( 0.05 seconds) since it acts
+on pre-extracted statistical moments. The bit permutation and
+chaotic generation are highly parallelizable. This results in
+an incredibly robust encryption engine that does not sacrifice
+the speed required for large-scale data transmission in IoT
+environments.
+V. CONCLUSION
+This paper presented a novel, intelligent image encryption
+architecture designed to overcome the vulnerabilities inherent
+in static chaotic cryptosystems. By introducing a Machine
+Learning-driven dynamic map selection mechanism, the pro-
+posed framework autonomously adapts to the unique statistical
+topography of any given plaintext image. The Random Forest
+classifier accurately predicts the optimal secondary chaotic
+map—from candidates like Lorenz, Gauss, Henon, Chebyshev,
+and Logistic—ensuring maximum diffusion efficacy on a per-
+image basis.
+To fortify the system against sophisticated modern crypt-
+analysis, a robust multi-stage confusion-diffusion network was
+implemented. The integration of a Tent map for initial bit-level
+permutation effectively destroys spatial correlations, while the
+dynamic computation of inter-channel Hamming distances,
+masked via a Logistic map, introduces profound dependencies
+across the RGB channels. This explicitly neutralizes the threat
+of independent color channel attacks. Furthermore, the archi-
+tecture guarantees seamless and autonomous decryption by
+seamlessly embedding the dynamically selected map’s iden-
+tifier directly into the cipher image using invisible Least Sig-
+nificant Bit (LSB) steganography, completely circumventing
+the need for vulnerable side-channel parameter transmission.
+Extensive security analyses and experimental results con-
+firm the supremacy of the proposed scheme. The encrypted
+images consistently achieve near-ideal information entropy (¿
+7.999) uniformly flat histograms, and exceptional resistance to
+differential attacks (NPCR ¿ 99.6%, UACI 33.4%). Coupled
+with a sprawling key space exceeding2 128 and extreme param-
+eter sensitivity, the system provides theoretical and practical
+resilience against brute-force and chosen-plaintext attacks.
+Ultimately, this dynamic, self-contained encryption paradigm
+strikes an optimal balance between uncompromising security
+and computational efficiency, making it highly suitable for
+secure multimedia transmission in contemporary distributed
+networks, smart cities, and IoT infrastructures.
+REFERENCES
+[1] K. Jain, “A Lightweight Multi-Chaos-Based Image Encryption Scheme
+for IoT Networks,”IEEE Access, 2024.
+[2] K. C. Jithin, “A Novel Hybrid Cryptosystem for Secure Streaming
+of H.265 Compressed Videos in IoT Multimedia Applications,”IEEE
+Xplore.
+[3] Changet al., “Secure Image Encryption Without Limitation Using
+Arnold Transform and Random Strategies,”IEEE Journal/Conference.
+[4] “An Image Encryption Based on Confusion-Diffusion Using Two
+Chaotic Maps and Frobenius Endomorphism,”SAIEE Africa Research
+Journal, 2023. [Online]. Available: http://scielo.org.za/
+[5] “Chaotic Image Encryption Algorithm Based on Bit-Combination
+Scrambling in Decimal System and Dynamic Diffusion,”ResearchGate,
+2019.
+[6] “Image Encryption Algorithm Based on Logistic and Two-Dimensional
+Lorenz,”ResearchGate, 2020.
+[7] “Homogenized Chebyshev-Arnold Map and its Application to Color
+Image Encryption,”IEEE Xplore, 2019.
+[8] “IoT-Based Multi-Dimensional Chaos Mapping System for Secure and
+Fast Transmission of Visual Data in Smart Cities,”IEEE Access, 2023.
+[9] “A Novel Chaotic Permutation–Substitution Image Encryption Scheme
+Based on Logistic Map and Random Substitution,”IEEE Access, 2022.
+[10] “A Fast Image Encryption Algorithm Based on Improved 6-D Hyper-
+Chaotic System,”IEEE Xplore.
+[11] Y . Zhang and C. Liu, “A Novel Dynamic Chaotic Map Selection Scheme
+for Image Encryption Driven by Machine Learning,”IEEE Transactions
+on Circuits and Systems II: Express Briefs, vol. 69, no. 5, pp. 2413–
+2417, 2022.
+[12] W. Zhu, X. Wang, and Z. Li, “Color Image Encryption Algorithm Based
+on Inter-Channel Dependency and Multi-Dimensional Chaos,”Signal
+Processing, vol. 183, p. 108034, 2021.
+[13] S. Gaoet al., “An Intelligent Image Encryption Algorithm Using
+Random Forest and Hyper-Chaotic Systems,”IEEE Access, vol. 9, pp.
+34789–34801, 2021.
+[14] L. Chen, H. Yin, and T. Huang, “A Secure Image Steganography
+Scheme Based on LSB and Multi-Stage Chaotic Diffusion,”Journal
+of Information Security and Applications, vol. 58, p. 102792, 2021.
+[15] H. Zheng and A. K. Singh, “Dynamic Parameter Generation for Chaotic
+Image Encryption Using Plaintext Hamming Distance,”IEEE Transac-
+tions on Multimedia, vol. 24, pp. 1290–1301, 2022.
+[16] M. Alawida, J. S. Teh, and A. W. Reza, “A New Image Encryption
+Algorithm Based on Tent Map and DNA Sequence Operations,”Optik,
+vol. 198, p. 163247, 2019.
+[17] X. Wu, Y . Wang, and M. Zheng, “Autonomous Cryptographic Key
+Selection via Machine Learning for IoT Network Security,”IEEE
+Internet of Things Journal, vol. 8, no. 14, pp. 11502–11512, 2021.
+[18] Q. Liu, L. Liu, and Y . Zhu, “Color Image Encryption Using Dynamic
+Hamming Distance and Coupled Map Lattices,”Nonlinear Dynamics,
+vol. 104, no. 4, pp. 4141–4158, 2021.
+[19] Z. Hua, Y . Zhou, and H. Huang, “Cosine-Transform-Based Chaotic
+System for Image Encryption,”Information Sciences, vol. 480, pp. 403–
+419, 2019.
+[20] P. K. Singh, R. K. Sharma, and S. Kumar, “Hybridizing LSB Steganogra-
+phy and Logistic Map for Secure Data Transmission,”Multimedia Tools
+and Applications, vol. 80, no. 7, pp. 10733–10756, 2021.
+[21] Y . Luoet al., “A Robust Image Encryption Scheme Utilizing Plaintext-
+Related Adaptive Chaotic Parameters,”IEEE/CAA Journal of Automat-
+ica Sinica, vol. 8, no. 9, pp. 1569–1582, 2021.
+[22] C. Li, Y . Zhang, and J. Chen, “Cryptanalysis and Improvement of
+a Chaotic Image Encryption Algorithm Based on Random Forest,”
+Security and Communication Networks, vol. 2022, Article ID 9823145,
+2022.
+[23] A. Anees, A. M. Siddiqui, and F. Ahmed, “Chaotic Image Encryption
+Based on Inter-Color Variations and Tent-Logistic Mapping,”Optics and
+Lasers in Engineering, vol. 121, pp. 288–301, 2019.
+[24] J. Wu, X. Liao, and B. Yang, “Color Image Encryption Based on
+Artificial Neural Networks and 3D Lorenz Map,”Neural Computing
+and Applications, vol. 31, no. 8, pp. 3825–3837, 2019.
+[25] T. Li, S. Zhang, and X. Fang, “Steganalysis and Countermeasures:
+Integrating Chaotic Diffusion with LSB Embedding,”IEEE Transactions
+on Information Forensics and Security, vol. 17, pp. 832–845, 2022.
+[26] W. Huang, H. Jiang, and Y . Zhang, “Plaintext-Dependent Image En-
+cryption Algorithm Based on Hamming Distance and Dynamic S-Box,”
+IEEE Access, vol. 8, pp. 106093–106105, 2020.
+[27] D. Wang, B. Zhang, and G. Chen, “Machine Learning-Assisted Pa-
+rameter Optimization for Chaotic Cryptography,”Expert Systems with
+Applications, vol. 185, p. 115654, 2021.
+[28] Z. Lin, X. Shen, and H. Li, “A High-Efficiency Image Encryption
+Scheme Based on Tent Map and Bit-Level Permutation,”Journal of
+Systems Architecture, vol. 116, p. 102123, 2021.
+[29] S. R. Kulkarni and B. D. Parameshachari, “A Secure Framework for
+IoT Visual Data Transmission Using Dynamic Chaotic Maps,”Wireless
+Personal Communications, vol. 122, pp. 2481–2495, 2022.
+[30] Y . Xu, J. Wang, and L. Zhao, “Simultaneous Encryption and Hiding of
+Images Using Chaos and LSB Substitution,”Digital Signal Processing,
+vol. 101, p. 102715, 2020.
